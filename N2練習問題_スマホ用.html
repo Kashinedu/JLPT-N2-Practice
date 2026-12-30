@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>日本語能力試験 N2 練習問題</title>
+<style>
+:root{--navy:#1b2a41;--gold:#e0a82e;--bg:#f4f6fb;--ok:#1f8a5b;--ng:#c0392b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--navy);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Noto Sans JP","PingFang SC","Microsoft YaHei","Yu Gothic",sans-serif;line-height:1.7;font-size:17px}
+.wrap{max-width:640px;margin:0 auto;padding:0 14px 90px}
+header{background:var(--navy);color:#fff;padding:14px 16px 12px;position:sticky;top:0;z-index:5}
+header .row{display:flex;justify-content:space-between;align-items:baseline;max-width:640px;margin:0 auto}
+header b{font-family:"Hiragino Mincho ProN","Noto Serif CJK JP","Yu Mincho",serif;font-size:17px}header span{font-size:13px;color:var(--gold)}
+.bar{height:5px;background:#33445f;border-radius:3px;margin:8px auto 0;max-width:640px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.sec{margin:18px 0 8px;font-size:13.5px;color:#fff;background:var(--navy);border-left:6px solid var(--gold);padding:6px 10px;border-radius:6px}
+.pass{background:#fff;border:1px solid #c9d1e3;border-radius:10px;padding:12px 14px;margin:0 0 12px;white-space:pre-wrap;font-family:"Hiragino Mincho ProN","Noto Serif CJK JP","Yu Mincho",serif;line-height:1.95;font-size:16px}
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(27,42,65,.08)}
+.qn{color:var(--gold);font-weight:800;margin-right:6px}.qt{font-size:18px;margin:0 0 4px}
+u{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d6dcea;border-radius:12px;padding:12px 14px;margin:10px 0 0;font:inherit;color:inherit;cursor:pointer}
+.opt:active{background:#eef1f8}.opt.ok{border-color:var(--ok);background:#e7f6ef}.opt.ng{border-color:var(--ng);background:#fdeceb}.opt[disabled]{cursor:default}
+.opt b{display:inline-block;width:1.6em;color:var(--gold)}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:15px}.fb.ok{background:#e7f6ef;border-left:6px solid var(--ok)}.fb.ng{background:#fdeceb;border-left:6px solid var(--ng)}.fb h4{margin:0 0 2px;font-size:16px}
+.btn{display:block;width:100%;margin-top:16px;background:var(--navy);color:#fff;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700;cursor:pointer}.btn.gold{background:var(--gold);color:var(--navy)}.btn.line{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.score{text-align:center;padding:24px 10px 6px}.score .n{font-size:56px;font-weight:800;color:var(--navy);line-height:1.1}.score .n small{font-size:22px;color:#6b7690}
+.miss{background:#fff;border-radius:12px;padding:12px 14px;margin:10px 0;font-size:15px;box-shadow:0 1px 6px rgba(27,42,65,.08)}.miss .a{color:var(--ok);font-weight:700}
+.hide{display:none}
+</style></head><body>
+<header><div class="row"><b>日本語能力試験 N2 練習問題</b><span id="cnt"></span></div><div class="bar"><i id="pb"></i></div></header>
+<div class="wrap" id="app"></div>
+<script>
+const Q=[{"sec": "問題1　＿＿線の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。", "t": "来月から新しい制度が<u>導入</u>される。", "c": ["どうにゅう", "どうじゅう", "とうにゅう", "とうじゅう"], "a": 1, "e": "導入＝どうにゅう（引进）。「導」は「どう」と読む。", "p": ""}, {"sec": "問題1　＿＿線の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。", "t": "この<u>契約</u>は来年三月までです。", "c": ["けいやく", "けやく", "げいやく", "けえやく"], "a": 1, "e": "契約＝けいやく（合同）。", "p": ""}, {"sec": "問題1　＿＿線の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。", "t": "彼は<u>慎重</u>な人だ。", "c": ["しんじゅう", "じんちょう", "しんちゅう", "しんちょう"], "a": 4, "e": "慎重＝しんちょう（慎重）。", "p": ""}, {"sec": "問題1　＿＿線の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。", "t": "駅前に新しいビルが<u>建設</u>された。", "c": ["けんぜつ", "げんせつ", "けんせい", "けんせつ"], "a": 4, "e": "建設＝けんせつ（建设）。", "p": ""}, {"sec": "問題1　＿＿線の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。", "t": "<u>互い</u>に助け合うことが大切だ。", "c": ["かたがい", "ごい", "たがい", "ぐたい"], "a": 3, "e": "互い＝たがい（互相）。「お互い」の形でもよく使う。", "p": ""}, {"sec": "問題1　＿＿線の言葉の読み方として最もよいものを、1・2・3・4から一つ選びなさい。", "t": "調査の結果を上司に<u>報告</u>する。", "c": ["ほうごく", "ほうこく", "ぼうこく", "ほうきゅう"], "a": 2, "e": "報告＝ほうこく（报告）。", "p": ""}, {"sec": "問題2　＿＿線の言葉を漢字で書くとき、最もよいものを、1・2・3・4から一つ選びなさい。", "t": "約束の時間に<u>かならず</u>来てください。", "c": ["心ず", "必ず", "必す", "必づ"], "a": 2, "e": "必ず（一定）。", "p": ""}, {"sec": "問題2　＿＿線の言葉を漢字で書くとき、最もよいものを、1・2・3・4から一つ選びなさい。", "t": "会議の<u>しりょう</u>を準備する。", "c": ["咨料", "資料", "資科", "姿料"], "a": 2, "e": "資料（资料）。", "p": ""}, {"sec": "問題2　＿＿線の言葉を漢字で書くとき、最もよいものを、1・2・3・4から一つ選びなさい。", "t": "映画を見て、いろいろな<u>かんじょう</u>がわいた。", "c": ["観情", "感清", "観清", "感情"], "a": 4, "e": "感情（感情）。", "p": ""}, {"sec": "問題2　＿＿線の言葉を漢字で書くとき、最もよいものを、1・2・3・4から一つ選びなさい。", "t": "出発の前に、安全を<u>かくにん</u>する。", "c": ["確忍", "殻認", "確恕", "確認"], "a": 4, "e": "確認（确认）。", "p": ""}, {"sec": "問題3　（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。", "t": "この仕事は、経験が（　　）人にはむずかしいかもしれない。", "c": ["低い", "浅い", "弱い", "狭い"], "a": 2, "e": "「経験が浅い」＝经验不足。", "p": ""}, {"sec": "問題3　（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。", "t": "彼は約束を（　　）守る人だ。", "c": ["ぴったり", "きちんと", "ぎりぎり", "はっきり"], "a": 2, "e": "きちんと守る＝严格遵守。", "p": ""}, {"sec": "問題3　（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。", "t": "駅まで走ったので、息が（　　）。", "c": ["折れた", "割れた", "切れた", "破れた"], "a": 3, "e": "「息が切れる」＝喘不过气。慣用表現。", "p": ""}, {"sec": "問題3　（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。", "t": "野菜の値段が（　　）上がって、なかなか買えない。", "c": ["ぐっと", "ざっと", "そっと", "うっかり"], "a": 1, "e": "ぐっと＝一下子（程度が大きく変わる）。ざっと＝大概。", "p": ""}, {"sec": "問題3　（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。", "t": "この機械は使い方が（　　）で、子どもでもすぐ使える。", "c": ["スマート", "ソフト", "ハード", "シンプル"], "a": 4, "e": "シンプル＝简单、不复杂。", "p": ""}, {"sec": "問題3　（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。", "t": "会議の時間を（　　）してもよろしいでしょうか。", "c": ["変化", "変形", "変更", "変身"], "a": 3, "e": "変更＝更改（予定などを変える）。変化は自然に変わること。", "p": ""}, {"sec": "問題4　＿＿線の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。", "t": "彼は<u>たいてい</u>六時に起きる。", "c": ["いつも", "ときどき", "たまに", "ほとんど毎日"], "a": 4, "e": "たいてい＝ほとんどいつも。", "p": ""}, {"sec": "問題4　＿＿線の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。", "t": "部屋が<u>散らかって</u>いる。", "c": ["物があちこちに出ていて、片付いていない", "とても汚れている", "とても狭い", "とても暗い"], "a": 1, "e": "散らかる＝乱七八糟。", "p": ""}, {"sec": "問題4　＿＿線の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。", "t": "彼女は<u>ていねい</u>に説明してくれた。", "c": ["気をつけて、きちんと", "かんたんに", "詳しく長く", "大きな声で"], "a": 1, "e": "ていねい＝认真周到。", "p": ""}, {"sec": "問題4　＿＿線の言葉に意味が最も近いものを、1・2・3・4から一つ選びなさい。", "t": "この店のパンは<u>人気がある</u>。", "c": ["値段が高い", "新しい", "古くからある", "たくさんの人に好かれている"], "a": 4, "e": "人気がある＝受欢迎。", "p": ""}, {"sec": "問題5　次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。", "t": "雨が降っている（　　）、試合は予定どおり行われた。", "c": ["とおりに", "にもかかわらず", "ばかりに", "せいで"], "a": 2, "e": "逆接「～にもかかわらず」＝尽管……仍然。", "p": ""}, {"sec": "問題5　次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。", "t": "彼は新入社員（　　）、仕事が早い。", "c": ["にとって", "にしては", "について", "によって"], "a": 2, "e": "「Aにしては」＝按A来说（出乎意料）。", "p": ""}, {"sec": "問題5　次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。", "t": "日本に来て（　　）、もう十年になる。", "c": ["まで", "より", "から", "ほど"], "a": 3, "e": "「～てから＋期間」＝自从……已经……", "p": ""}, {"sec": "問題5　次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。", "t": "私は毎朝ジョギングをする（　　）にしている。", "c": ["の", "こと", "もの", "ところ"], "a": 2, "e": "「～ことにしている」＝自己决定养成习惯。", "p": ""}, {"sec": "問題5　次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。", "t": "一生懸命勉強した（　　）、試験に落ちてしまった。", "c": ["おかげで", "せいで", "のに", "から"], "a": 3, "e": "逆接の「のに」。期待に反する結果。", "p": ""}, {"sec": "問題5　次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。", "t": "山田さんは親切な（　　）、頭もいい。", "c": ["ところに", "ように", "ばかりか", "ついでに"], "a": 3, "e": "「Aばかりか、B」＝不仅A而且B。", "p": ""}, {"sec": "問題5　次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。", "t": "先生に（　　）、この本を読んでみた。", "c": ["すすめさせて", "すすめられて", "すすめて", "すすめさせられて"], "a": 2, "e": "受身。老师推荐我读→「すすめられて」。", "p": ""}, {"sec": "問題5　次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。", "t": "来週、お客様が（　　）ので、会議室を予約しておきます。", "c": ["参る", "伺う", "いらっしゃる", "申し上げる"], "a": 3, "e": "お客様の動作には尊敬語「いらっしゃる」。", "p": ""}, {"sec": "問題5　次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。", "t": "（電話で）田中はただいま席を外して（　　）。", "c": ["おります", "いらっしゃいます", "くださいます", "ございます"], "a": 1, "e": "社外の人に身内の話をするときは謙譲「おります」。", "p": ""}, {"sec": "問題5　次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。", "t": "彼の話を聞いている（　　）、涙が出そうになった。", "c": ["うちに", "かぎり", "ばかり", "ように"], "a": 1, "e": "「～ているうちに」＝在做……的过程中不知不觉。", "p": ""}, {"sec": "問題5　次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。", "t": "時間がなくて、朝ご飯を食べない（　　）家を出た。", "c": ["ままで", "ばかり", "ほど", "まま"], "a": 4, "e": "「～ないまま」＝保持没做的状态。", "p": ""}, {"sec": "問題5　次の文の（　　）に入れるのに最もよいものを、1・2・3・4から一つ選びなさい。", "t": "医者に運動をすすめられた（　　）、体の調子がよくなった。", "c": ["おかげで", "せいで", "のに", "ても"], "a": 1, "e": "よい結果の原因は「おかげで」。", "p": ""}, {"sec": "問題6　次の文の＿★＿に入る最もよいものを、1・2・3・4から一つ選びなさい。", "t": "この店は＿＿＿＿＿＿＿★＿＿＿＿＿＿＿、いつも込んでいる。", "c": ["1　おいしい", "2　ので", "3　安い", "4　うえに"], "a": 1, "e": "正しい順：安い（3）→うえに（4）→おいしい（1）→ので（2）。★は3番目の「おいしい」＝1。", "p": ""}, {"sec": "問題6　次の文の＿★＿に入る最もよいものを、1・2・3・4から一つ選びなさい。", "t": "彼は＿＿＿＿＿＿＿★＿＿＿＿＿＿＿、毎日走っている。", "c": ["1　ために", "2　つける", "3　体力", "4　を"], "a": 2, "e": "正しい順：体力（3）→を（4）→つける（2）→ために（1）。★は3番目の「つける」＝2。", "p": ""}, {"sec": "問題7　次の文章を読んで、質問に答えなさい。", "t": "この文書で、社員がしなければならないことは何か。", "c": ["月曜日の朝、エレベーターを使わない", "点検の時間をメールで連絡する", "金曜日の夕方までにデータを保存する", "月曜日は午前九時に出社しない"], "a": 3, "e": "「必ず保存してください」とあるのは金曜日の夕方まで。", "p": "【お知らせ】\n来週の月曜日は、ビルの電気設備の点検のため、午前九時から正午まで、全館停電となります。この間、エレベーターは使えません。パソコンのデータは、金曜日の夕方までに必ず保存してください。なお、点検は予定より早く終わる場合があります。その場合は、メールでお知らせします。　　　　　　総務課"}, {"sec": "問題7　次の文章を読んで、質問に答えなさい。", "t": "点検が予定より早く終わったとき、どうなるか。", "c": ["メールで連絡が来る", "停電が来週まで続く", "エレベーターが使えなくなる", "社員は家に帰る"], "a": 1, "e": "「その場合は、メールでお知らせします」。", "p": "【お知らせ】\n来週の月曜日は、ビルの電気設備の点検のため、午前九時から正午まで、全館停電となります。この間、エレベーターは使えません。パソコンのデータは、金曜日の夕方までに必ず保存してください。なお、点検は予定より早く終わる場合があります。その場合は、メールでお知らせします。　　　　　　総務課"}, {"sec": "問題8　次の文章を読んで、質問に答えなさい。", "t": "筆者の考えに合うのはどれか。", "c": ["食品のごみは、店から出るものがいちばん多い", "まだ食べられるものは、捨ててもかまわない", "安いからといって買いすぎると、結局捨てることになりやすい", "環境のために、高い食べ物を買うべきだ"], "a": 3, "e": "本文第3文に一致。", "p": "最近、「食べ物を捨てない」という考え方が広がっている。家庭から出る食品のごみの中には、まだ食べられるのに捨てられているものが、実は少なくない。買い物のとき、安いからといってたくさん買ってしまうと、結局使い切れずに捨てることになる。必要な分だけ買い、買ったものは使い切る。そんな当たり前のことが、環境にも家計にもやさしい生活につながるのである。"}, {"sec": "問題8　次の文章を読んで、質問に答えなさい。", "t": "「そんな当たり前のこと」とは、どんなことか。", "c": ["安いものをたくさん買うこと", "必要な分だけ買って、使い切ること", "家計の記録をつけること", "環境のことを勉強すること"], "a": 2, "e": "直前の文「必要な分だけ買い、買ったものは使い切る」を指す。", "p": "最近、「食べ物を捨てない」という考え方が広がっている。家庭から出る食品のごみの中には、まだ食べられるのに捨てられているものが、実は少なくない。買い物のとき、安いからといってたくさん買ってしまうと、結局使い切れずに捨てることになる。必要な分だけ買い、買ったものは使い切る。そんな当たり前のことが、環境にも家計にもやさしい生活につながるのである。"}];
+const L=["①","②","③","④"];
+let i=0,score=0,answered=[],wrong=[],pool=null,order=Q.map((_,k)=>k);
+const app=document.getElementById("app");
+function esc(s){return s}
+function show(){
+  const total=order.length;document.getElementById("cnt").textContent=(i+1)+" / "+total;document.getElementById("pb").style.width=(i/total*100)+"%";
+  const idx=order[i],q=Q[idx];let h="";
+  const prev=i>0?Q[order[i-1]]:null;
+  h+=`<div class="sec">${q.sec}</div>`;
+  if(q.p) h+=`<div class="pass">${q.p}</div>`;
+  h+=`<div class="card"><p class="qt"><span class="qn">${idx+1}</span>${q.t}</p>`;
+  q.c.forEach((c,k)=>{h+=`<button class="opt" data-k="${k+1}"><b>${L[k]}</b>${c}</button>`});
+  h+=`<div id="fb"></div></div>`;
+  app.innerHTML=h;window.scrollTo(0,0);
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k,q,idx));
+}
+function pick(k,q,idx){
+  const bs=app.querySelectorAll(".opt");bs.forEach(b=>{b.disabled=true;const n=+b.dataset.k;if(n===q.a)b.classList.add("ok");else if(n===k)b.classList.add("ng")});
+  const okk=k===q.a;if(okk)score++;else wrong.push(idx);
+  const ans=q.c[q.a-1];
+  document.getElementById("fb").innerHTML=`<div class="fb ${okk?"ok":"ng"}"><h4>${okk?"正解です":"正解は "+L[q.a-1]+" です"}</h4>${q.e}</div><button class="btn gold" id="nx">${i+1<order.length?"次へ":"結果を見る"}</button>`;
+  document.getElementById("nx").onclick=()=>{i++;i<order.length?show():result()};
+  document.getElementById("nx").scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function result(){
+  document.getElementById("pb").style.width="100%";document.getElementById("cnt").textContent="結果";
+  const total=order.length;let h=`<div class="score"><div class="n">${score}<small> / ${total}</small></div><p>${score===total?"全問正解です。":(score/total>=.8?"よくできました。":"間違えた問題を見直しましょう。")}</p></div>`;
+  if(wrong.length){h+=`<button class="btn gold" id="re">間違えた問題だけもう一度（${wrong.length}問）</button>`;h+=`<h3 style="margin:22px 0 4px">間違えた問題</h3>`;
+    wrong.forEach(idx=>{const q=Q[idx];h+=`<div class="miss"><b>${idx+1}.</b> ${q.t}<br><span class="a">正解：${L[q.a-1]} ${q.c[q.a-1]}</span><br>${q.e}</div>`})}
+  h+=`<button class="btn line" id="all">最初からやり直す</button>`;
+  app.innerHTML=h;window.scrollTo(0,0);
+  const re=document.getElementById("re");if(re)re.onclick=()=>{order=wrong.slice();i=0;score=0;wrong=[];show()};
+  document.getElementById("all").onclick=()=>{order=Q.map((_,k)=>k);i=0;score=0;wrong=[];show()};
+}
+show();
+</script></body></html>
